@@ -1,20 +1,14 @@
-﻿using UnitOfShop.Data;
+using Microsoft.EntityFrameworkCore;
+using UnitOfShop.Data;
 using UnitOfShop.Models;
 
-namespace UnitOfShop.Repositories
+namespace UnitOfShop.Repositories;
+
+public sealed class PedidoRepository(DataContext context) : IPedidoRepository
 {
-    public class PedidoRepository : IPedidoRepository
-    {
-        private readonly DataContext _context;
+    public void Adicionar(Pedido pedido) => context.Pedidos.Add(pedido);
 
-        public PedidoRepository(DataContext context)
-        {
-            _context = context;
-        }
-
-        public void Salvar(Pedido pedido)
-        {
-            _context.Pedidos.Add(pedido);
-        }
-    }
+    public Task<Pedido?> ObterAsync(int id, CancellationToken cancellationToken) =>
+        context.Pedidos.AsNoTracking().Include(p => p.Cliente)
+            .SingleOrDefaultAsync(p => p.Id == id, cancellationToken);
 }

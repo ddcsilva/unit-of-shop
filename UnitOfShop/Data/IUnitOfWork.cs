@@ -1,8 +1,6 @@
-﻿namespace UnitOfShop.Data
+namespace UnitOfShop.Data;
+
+public interface IUnitOfWork
 {
-    public interface IUnitOfWork
-    {
-        void Commit();
-        void Rollback();
-    }
+    Task CommitAsync(CancellationToken cancellationToken);
 }

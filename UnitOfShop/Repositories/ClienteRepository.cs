@@ -1,20 +1,13 @@
-﻿using UnitOfShop.Data;
+using Microsoft.EntityFrameworkCore;
+using UnitOfShop.Data;
 using UnitOfShop.Models;
 
-namespace UnitOfShop.Repositories
+namespace UnitOfShop.Repositories;
+
+public sealed class ClienteRepository(DataContext context) : IClienteRepository
 {
-    public class ClienteRepository : IClienteRepository
-    {
-        private readonly DataContext _context;
+    public void Adicionar(Cliente cliente) => context.Clientes.Add(cliente);
 
-        public ClienteRepository(DataContext context)
-        {
-            _context = context;
-        }
-
-        public void Salvar(Cliente cliente)
-        {
-            _context.Clientes.Add(cliente);
-        }
-    }
+    public Task<List<Cliente>> ListarAsync(CancellationToken cancellationToken) =>
+        context.Clientes.AsNoTracking().OrderBy(c => c.Id).ToListAsync(cancellationToken);
 }

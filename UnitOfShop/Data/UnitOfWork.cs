@@ -1,22 +1,25 @@
-﻿namespace UnitOfShop.Data
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using UnitOfShop.Models;
+
+namespace UnitOfShop.Data;
+
+public sealed class UnitOfWork(DataContext context) : IUnitOfWork
 {
-    public class UnitOfWork : IUnitOfWork
+    private const int SqliteConstraintUnique = 2067;
+
+    public async Task CommitAsync(CancellationToken cancellationToken)
     {
-        private readonly DataContext _context;
-
-        public UnitOfWork(DataContext context)
+        try
         {
-            _context = context;
+            // O EF Core abre uma transação para os dois INSERTs e a reverte em caso de falha.
+            await context.SaveChangesAsync(cancellationToken);
         }
-
-        public void Commit()
+        catch (DbUpdateException ex) when (
+            ex.InnerException is SqliteException { SqliteExtendedErrorCode: SqliteConstraintUnique }
+            && ex.Entries.Any(entry => entry.Entity is Pedido))
         {
-            _context.SaveChanges();
-        }
-
-        public void Rollback()
-        {
-            
+            throw new NumeroPedidoDuplicadoException(ex);
         }
     }
 }

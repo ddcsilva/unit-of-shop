@@ -348,3 +348,7 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
+
+# Banco local do exemplo (incluindo arquivos temporários do SQLite)
+UnitOfShop/*.db
+UnitOfShop/*.db-*

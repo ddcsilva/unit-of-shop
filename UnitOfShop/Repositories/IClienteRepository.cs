@@ -1,9 +1,9 @@
-﻿using UnitOfShop.Models;
+using UnitOfShop.Models;
 
-namespace UnitOfShop.Repositories
+namespace UnitOfShop.Repositories;
+
+public interface IClienteRepository
 {
-    public interface IClienteRepository
-    {
-        void Salvar(Cliente cliente);
-    }
+    void Adicionar(Cliente cliente);
+    Task<List<Cliente>> ListarAsync(CancellationToken cancellationToken);
 }

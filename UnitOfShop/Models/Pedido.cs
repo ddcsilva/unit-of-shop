@@ -1,10 +1,9 @@
-﻿namespace UnitOfShop.Models
+namespace UnitOfShop.Models;
+
+public sealed class Pedido
 {
-    public class Pedido
-    {
-        public int Id { get; set; }
-        public string Numero { get; set; }
-        public int ClienteId { get; set; }
-        public Cliente Cliente { get; set; }
-    }
+    public int Id { get; set; }
+    public required string Numero { get; set; }
+    public int ClienteId { get; set; }
+    public required Cliente Cliente { get; set; }
 }
